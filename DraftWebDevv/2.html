@@ -1,0 +1,1032 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BaNgLeaf Storefront Template</title>
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#0b0b0b;
+      --muted:#5a5a5a;
+      --line:#e7e7e7;
+      --panel:#f7f7f7;
+      --accent:#0b0b0b;
+      --max:1200px;
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+      --radius: 14px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:var(--bg);
+    }
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+
+    /* Top announcement */
+    .announce{
+      background:var(--accent);
+      color:#fff;
+      padding:10px 14px;
+      font-size:13px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+    }
+    .announce a{ text-decoration:underline; text-underline-offset:3px; }
+    .announce .dot{opacity:.65}
+
+    /* Utility bar */
+    .utility{
+      border-bottom:1px solid var(--line);
+      font-size:13px;
+    }
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 16px;}
+    .utility .row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding:10px 0;
+    }
+    .utility .left, .utility .right{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+    .utility a{color:var(--muted)}
+    .pill{
+      border:1px solid var(--line);
+      padding:6px 10px;
+      border-radius:999px;
+      background:#fff;
+      color:var(--text);
+    }
+
+    /* Header */
+    .header{
+      position:sticky;
+      top:0;
+      z-index:50;
+      background:#fff;
+      border-bottom:1px solid var(--line);
+    }
+    .header .row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      padding:12px 0;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      min-width:150px;
+    }
+    .logo{
+      width:auto;
+      height:22px;
+      display:block;
+      letter-spacing:.22em;
+      font-weight:900;
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      gap:18px;
+    }
+    .nav > .navitem{
+      position:relative;
+      padding:10px 6px;
+      font-weight:600;
+      font-size:14px;
+      cursor:pointer;
+      white-space:nowrap;
+    }
+    .nav > .navitem:hover{ text-decoration:underline; text-underline-offset:6px; }
+
+    .actions{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-width:210px;
+      justify-content:flex-end;
+    }
+    .iconbtn{
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:999px;
+      padding:8px 10px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      cursor:pointer;
+    }
+    .icon{width:16px;height:16px;display:inline-block;}
+    .hamburger{display:none;}
+
+    /* Mega menu */
+    .mega{
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      top:100%;
+      width:min(1040px, calc(100vw - 24px));
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:18px;
+      margin-top:10px;
+      display:none;
+    }
+    .navitem:hover .mega{display:block}
+    .megaGrid{
+      display:grid;
+      grid-template-columns: 1.1fr 1.1fr 1.1fr 1fr;
+      gap:16px;
+    }
+    .megaCol h4{
+      margin:0 0 10px 0;
+      font-size:13px;
+      letter-spacing:.02em;
+      text-transform:uppercase;
+      color:var(--muted);
+    }
+    .megaCol a{
+      display:block;
+      padding:7px 0;
+      font-size:14px;
+      color:var(--text);
+    }
+    .megaCol a:hover{ text-decoration:underline; text-underline-offset:3px; }
+    .megaCard{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding:14px;
+      background: linear-gradient(180deg, #fafafa, #fff);
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .megaCard .tag{
+      font-size:12px;
+      color:var(--muted);
+      text-transform:uppercase;
+      letter-spacing:.08em;
+    }
+    .megaCard strong{font-size:16px;}
+    .megaCard .btn{
+      margin-top:auto;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      border:1px solid var(--text);
+      color:#fff;
+      background:var(--text);
+      border-radius:999px;
+      padding:10px 12px;
+      font-weight:700;
+      font-size:14px;
+    }
+
+    /* Hero */
+    .hero{border-bottom:1px solid var(--line); background:#fff;}
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.35fr .65fr;
+      gap:16px;
+      padding:18px 0 22px;
+    }
+    .heroMain{
+      border-radius: calc(var(--radius) + 6px);
+      overflow:hidden;
+      border:1px solid var(--line);
+      min-height: 380px;
+      position:relative;
+      background:#ffffff; /* WHITE ONLY */
+      color:#000;
+    }
+    .heroMain .overlay{
+      position:absolute; inset:0;
+      display:flex;
+      align-items:flex-end;
+      padding:22px;
+      background: linear-gradient(180deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.92));
+      border-top:1px solid transparent;
+    }
+    .heroMain h1{margin:0 0 6px; font-size:34px; letter-spacing:.01em;}
+    .heroMain p{margin:0 0 14px; color:var(--muted); max-width:60ch;}
+    .ctaRow{display:flex; gap:10px; flex-wrap:wrap;}
+    .cta{
+      border-radius:999px;
+      padding:10px 14px;
+      font-weight:800;
+      font-size:14px;
+      border:1px solid var(--text);
+      background:var(--text);
+      color:#fff;
+      cursor:pointer;
+    }
+    .cta.secondary{
+      background:#fff;
+      color:#000;
+    }
+
+    .heroSide{
+      display:grid;
+      grid-template-rows: 1fr 1fr;
+      gap:16px;
+    }
+    .tile{
+      border:1px solid var(--line);
+      border-radius: calc(var(--radius) + 6px);
+      overflow:hidden;
+      background:#ffffff; /* WHITE ONLY */
+      position:relative;
+      min-height:180px;
+    }
+    .tile .caption{
+      position:absolute; inset:auto 0 0 0;
+      padding:14px;
+      background:linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.95));
+      color:#000;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      border-top:1px solid var(--line);
+    }
+    .tile .caption strong{font-size:16px}
+    .tile .caption .mini{
+      border:1px solid var(--text);
+      background:#fff;
+      color:#000;
+      padding:8px 10px;
+      border-radius:999px;
+      font-weight:800;
+      font-size:13px;
+      white-space:nowrap;
+    }
+
+    /* Section headings */
+    .section{padding:26px 0;}
+    .sectionHead{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:14px;
+    }
+    .sectionHead h2{margin:0; font-size:20px;}
+    .sectionHead p{margin:0; color:var(--muted); font-size:14px;}
+    .linkish{color:var(--muted); font-weight:700; font-size:14px;}
+    .linkish:hover{text-decoration:underline; text-underline-offset:3px;}
+
+    /* Product rail */
+    .rail{
+      display:flex;
+      gap:14px;
+      overflow:auto;
+      scroll-snap-type:x mandatory;
+      padding-bottom:8px;
+    }
+    .rail::-webkit-scrollbar{height:10px}
+    .rail::-webkit-scrollbar-thumb{background:#d9d9d9; border-radius:999px}
+    .card{
+      flex:0 0 260px;
+      scroll-snap-align:start;
+      border:1px solid var(--line);
+      border-radius: calc(var(--radius) + 6px);
+      overflow:hidden;
+      background:#fff;
+    }
+    .card .img{
+      height:170px;
+      background:#ffffff; /* WHITE ONLY */
+      border-bottom:1px solid var(--line);
+    }
+    .card .body{padding:12px;}
+    .badgeRow{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;}
+    .badge{
+      font-size:11px;
+      font-weight:800;
+      letter-spacing:.06em;
+      text-transform:uppercase;
+      border:1px solid var(--line);
+      padding:4px 8px;
+      border-radius:999px;
+      background:#fff;
+      color:var(--muted);
+    }
+    .title{font-weight:800; margin:0 0 6px; font-size:14px;}
+    .meta{color:var(--muted); font-size:13px; margin:0 0 10px;}
+    .priceRow{display:flex; align-items:center; justify-content:space-between; gap:10px;}
+    .price{font-weight:900;}
+    .quick{
+      border:1px solid var(--text);
+      background:var(--text);
+      color:#fff;
+      border-radius:999px;
+      padding:8px 10px;
+      font-weight:800;
+      font-size:13px;
+      cursor:pointer;
+      white-space:nowrap;
+    }
+
+    /* Member banner */
+    .member{
+      border-top:1px solid var(--line);
+      border-bottom:1px solid var(--line);
+      background:var(--panel);
+    }
+    .member .row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:18px 0;
+      flex-wrap:wrap;
+    }
+    .member h3{margin:0; font-size:18px;}
+    .member p{margin:6px 0 0; color:var(--muted); max-width:70ch;}
+    .member .btnRow{display:flex; gap:10px; flex-wrap:wrap;}
+    .btnOutline{
+      border:1px solid var(--text);
+      background:#fff;
+      color:var(--text);
+      border-radius:999px;
+      padding:10px 14px;
+      font-weight:900;
+      cursor:pointer;
+    }
+    .btnSolid{
+      border:1px solid var(--text);
+      background:var(--text);
+      color:#fff;
+      border-radius:999px;
+      padding:10px 14px;
+      font-weight:900;
+      cursor:pointer;
+    }
+
+    /* Footer */
+    footer{
+      border-top:1px solid var(--line);
+      padding:26px 0 34px;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .footGrid{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:14px;
+    }
+    .footGrid h4{margin:0 0 10px; color:var(--text); font-size:13px; text-transform:uppercase; letter-spacing:.06em;}
+    .footGrid a{display:block; padding:6px 0; color:var(--muted);}
+    .footGrid a:hover{text-decoration:underline; text-underline-offset:3px;}
+    .copyright{margin-top:18px; padding-top:14px; border-top:1px solid var(--line);}
+
+    /* Drawers */
+    .backdrop{
+      position:fixed; inset:0;
+      background:rgba(0,0,0,.45);
+      display:none;
+      z-index:80;
+    }
+    .drawer{
+      position:fixed;
+      top:0; right:0;
+      height:100%;
+      width:min(420px, 92vw);
+      background:#fff;
+      box-shadow: var(--shadow);
+      transform: translateX(110%);
+      transition: transform .22s ease;
+      z-index:90;
+      display:flex;
+      flex-direction:column;
+    }
+    .drawer.open{transform:translateX(0)}
+    .backdrop.show{display:block}
+    .drawerHead{
+      padding:14px 14px 12px;
+      border-bottom:1px solid var(--line);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .drawerHead strong{font-size:14px; letter-spacing:.06em; text-transform:uppercase;}
+    .close{
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:999px;
+      padding:8px 10px;
+      cursor:pointer;
+    }
+    .drawerBody{padding:14px; overflow:auto;}
+    .searchBox{
+      display:flex; gap:10px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:10px 12px;
+      align-items:center;
+      background:#fff;
+    }
+    .searchBox input{
+      border:none; outline:none;
+      width:100%;
+      font-size:14px;
+    }
+    .muted{color:var(--muted)}
+    .miniLinks{
+      display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;
+    }
+    .miniLinks a{
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:8px 10px;
+      font-weight:800;
+      font-size:13px;
+      background:#fff;
+    }
+    .cartEmpty{
+      margin-top:14px;
+      border:1px dashed #d0d0d0;
+      border-radius: var(--radius);
+      padding:14px;
+      background:#fafafa;
+    }
+
+    /* Mobile */
+    @media (max-width: 980px){
+      .nav{display:none}
+      .hamburger{display:inline-flex}
+      .heroGrid{grid-template-columns:1fr; }
+      .heroSide{grid-template-columns:1fr 1fr; grid-template-rows:auto;}
+      .footGrid{grid-template-columns:1fr 1fr}
+      .actions{min-width:auto}
+    }
+    @media (max-width: 560px){
+      .heroMain h1{font-size:26px}
+      .heroSide{grid-template-columns:1fr}
+      .footGrid{grid-template-columns:1fr}
+      .utility .row{gap:8px}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Announcement bar -->
+  <div class="announce">
+    <span>BaNgLeaf members get <b>DOUBLE REWARDS</b> • Limited time</span>
+    <span class="dot">|</span>
+    <a href="#">Shop now</a>
+  </div>
+
+  <!-- Utility bar -->
+  <div class="utility">
+    <div class="wrap">
+      <div class="row">
+        <div class="left">
+          <a href="#">Blog</a>
+          <a href="#">Help</a>
+          <a href="#">Find a store</a>
+        </div>
+        <div class="right">
+          <a class="pill" href="#">Join BaNgLeaf</a>
+          <a href="#">My Account</a>
+          <a class="pill" href="#" aria-label="Switch language">ภาษาไทย</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header" role="banner">
+    <div class="wrap">
+      <div class="row">
+        <div class="brand">
+          <a href="#" aria-label="Home">
+            <div class="logo">BaNgLeaf</div>
+          </a>
+        </div>
+
+        <!-- Desktop navigation -->
+        <nav class="nav" aria-label="Primary">
+          <div class="navitem">
+            Men
+            <div class="mega" role="menu">
+              <div class="megaGrid">
+                <div class="megaCol">
+                  <h4>Featured</h4>
+                  <a href="#">New Arrivals</a>
+                  <a href="#">Best Sellers</a>
+                  <a href="#">Exclusives</a>
+                  <a href="#">Wide Shoes</a>
+                  <a href="#">Sale</a>
+                </div>
+                <div class="megaCol">
+                  <h4>Shoes</h4>
+                  <a href="#">Running</a>
+                  <a href="#">Trail Running</a>
+                  <a href="#">Sportstyle</a>
+                  <a href="#">Indoor</a>
+                  <a href="#">Tennis</a>
+                  <a href="#">Volleyball</a>
+                  <a href="#">All Men Shoes</a>
+                </div>
+                <div class="megaCol">
+                  <h4>Clothing & Accessories</h4>
+                  <a href="#">Tops</a>
+                  <a href="#">Jackets & Hoodies</a>
+                  <a href="#">Bottoms</a>
+                  <a href="#">Socks</a>
+                  <a href="#">Bags</a>
+                  <a href="#">All Men Accessories</a>
+                </div>
+                <div class="megaCol">
+                  <div class="megaCard">
+                    <div class="tag">New Collection</div>
+                    <strong>Performance Essentials</strong>
+                    <div class="muted">Minimal design. Built for comfort.</div>
+                    <a class="btn" href="#">Shop Men</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="navitem">
+            Women
+            <div class="mega" role="menu">
+              <div class="megaGrid">
+                <div class="megaCol">
+                  <h4>Featured</h4>
+                  <a href="#">New Arrivals</a>
+                  <a href="#">Best Sellers</a>
+                  <a href="#">Exclusives</a>
+                  <a href="#">Wide Shoes</a>
+                  <a href="#">Sale</a>
+                </div>
+                <div class="megaCol">
+                  <h4>Shoes</h4>
+                  <a href="#">Running</a>
+                  <a href="#">Trail Running</a>
+                  <a href="#">Sportstyle</a>
+                  <a href="#">Indoor</a>
+                  <a href="#">Tennis</a>
+                  <a href="#">All Women Shoes</a>
+                </div>
+                <div class="megaCol">
+                  <h4>Clothing & Accessories</h4>
+                  <a href="#">Tops</a>
+                  <a href="#">Jackets & Hoodies</a>
+                  <a href="#">Sports Bras</a>
+                  <a href="#">Dresses & Bottoms</a>
+                  <a href="#">Bags</a>
+                  <a href="#">All Women Accessories</a>
+                </div>
+                <div class="megaCol">
+                  <div class="megaCard">
+                    <div class="tag">Featured</div>
+                    <strong>Everyday Comfort</strong>
+                    <div class="muted">Supportive feel for daily wear.</div>
+                    <a class="btn" href="#">Shop Women</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="navitem">
+            Kids
+            <div class="mega" role="menu">
+              <div class="megaGrid">
+                <div class="megaCol">
+                  <h4>Featured</h4>
+                  <a href="#">New Arrivals</a>
+                  <a href="#">Best Sellers</a>
+                  <a href="#">Exclusives</a>
+                  <a href="#">Sale</a>
+                </div>
+                <div class="megaCol">
+                  <h4>Shop by Size</h4>
+                  <a href="#">Toddler</a>
+                  <a href="#">Pre-school</a>
+                  <a href="#">Grade School</a>
+                </div>
+                <div class="megaCol">
+                  <h4>Shoes & Clothing</h4>
+                  <a href="#">Running</a>
+                  <a href="#">Lifestyle</a>
+                  <a href="#">Tops</a>
+                  <a href="#">Shorts</a>
+                </div>
+                <div class="megaCol">
+                  <div class="megaCard">
+                    <div class="tag">Kids</div>
+                    <strong>Built to move</strong>
+                    <div class="muted">Durable designs for play.</div>
+                    <a class="btn" href="#">Shop Kids</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="navitem">
+            Sportstyle
+            <div class="mega" role="menu">
+              <div class="megaGrid">
+                <div class="megaCol">
+                  <h4>Featured</h4>
+                  <a href="#">New Arrivals</a>
+                  <a href="#">Best Sellers</a>
+                  <a href="#">Exclusives</a>
+                  <a href="#">Sale</a>
+                </div>
+                <div class="megaCol">
+                  <h4>Men</h4>
+                  <a href="#">Shoes</a>
+                  <a href="#">Clothing</a>
+                  <h4 style="margin-top:14px;">Women</h4>
+                  <a href="#">Shoes</a>
+                  <a href="#">Clothing</a>
+                </div>
+                <div class="megaCol">
+                  <h4>Collections</h4>
+                  <a href="#">Limited Drops</a>
+                  <a href="#">Curated Picks</a>
+                  <a href="#">Seasonal Capsules</a>
+                </div>
+                <div class="megaCol">
+                  <div class="megaCard">
+                    <div class="tag">Sportstyle</div>
+                    <strong>Modern basics</strong>
+                    <div class="muted">Clean silhouettes, easy comfort.</div>
+                    <a class="btn" href="#">Shop Sportstyle</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="navitem">
+            Sale
+            <div class="mega" role="menu">
+              <div class="megaGrid">
+                <div class="megaCol">
+                  <h4>Shop by discount</h4>
+                  <a href="#">20% off & up</a>
+                  <a href="#">30% off & up</a>
+                  <a href="#">40% off & up</a>
+                </div>
+                <div class="megaCol">
+                  <h4>Men</h4>
+                  <a href="#">Shoes</a>
+                  <a href="#">Clothing</a>
+                </div>
+                <div class="megaCol">
+                  <h4>Women</h4>
+                  <a href="#">Shoes</a>
+                  <a href="#">Clothing</a>
+                </div>
+                <div class="megaCol">
+                  <div class="megaCard">
+                    <div class="tag">Sale</div>
+                    <strong>Limited-time deals</strong>
+                    <div class="muted">While stock lasts.</div>
+                    <a class="btn" href="#">Shop Sale</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Actions -->
+        <div class="actions">
+          <button class="iconbtn hamburger" id="btnMenu" aria-label="Open menu">
+            <span class="icon">☰</span><span>Menu</span>
+          </button>
+
+          <button class="iconbtn" id="btnSearch" aria-label="Search">
+            <span class="icon">⌕</span><span>Search</span>
+          </button>
+
+          <button class="iconbtn" id="btnAccount" aria-label="Account">
+            <span class="icon">👤</span><span>Account</span>
+          </button>
+
+          <button class="iconbtn" id="btnCart" aria-label="Cart">
+            <span class="icon">🛒</span><span>Cart</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero (WHITE ONLY - no images) -->
+  <section class="hero" aria-label="Featured">
+    <div class="wrap">
+      <div class="heroGrid">
+        <div class="heroMain" id="heroMain">
+          <div class="overlay">
+            <div>
+              <h1 id="heroTitle">BaNgLeaf Essentials</h1>
+              <p id="heroDesc">Clean storefront template with a white-only visual style. No external images.</p>
+              <div class="ctaRow">
+                <button class="cta" onclick="alert('Go to: Shop Now')">Shop Now</button>
+                <button class="cta secondary" onclick="alert('Go to: Learn More')">Learn more</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="heroSide">
+          <a class="tile" href="#">
+            <div class="caption">
+              <div>
+                <div style="font-size:12px; opacity:.9; letter-spacing:.08em; text-transform:uppercase;">Collection</div>
+                <strong>New Season</strong>
+              </div>
+              <span class="mini">Shop Now</span>
+            </div>
+          </a>
+
+          <a class="tile" href="#">
+            <div class="caption">
+              <div>
+                <div style="font-size:12px; opacity:.9; letter-spacing:.08em; text-transform:uppercase;">Featured</div>
+                <strong>Minimal Basics</strong>
+              </div>
+              <span class="mini">Shop Now</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Member banner -->
+  <section class="member" aria-label="Membership">
+    <div class="wrap">
+      <div class="row">
+        <div>
+          <h3>Want special offers, exclusive access and more?</h3>
+          <p>Become a member for perks like early access, special promos, and more.</p>
+        </div>
+        <div class="btnRow">
+          <button class="btnSolid" onclick="alert('Join for free')">Join for free</button>
+          <button class="btnOutline" onclick="alert('Sign in')">Sign in</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product rail (WHITE ONLY placeholders) -->
+  <section class="section" aria-label="Featured products">
+    <div class="wrap">
+      <div class="sectionHead">
+        <div>
+          <h2>Featured drops</h2>
+          <p>White-only placeholders (no photos) — connect your real product images later.</p>
+        </div>
+        <a class="linkish" href="#">View all →</a>
+      </div>
+
+      <div class="rail" role="list">
+        <article class="card" role="listitem">
+          <div class="img"></div>
+          <div class="body">
+            <div class="badgeRow">
+              <span class="badge">Member Access</span>
+              <span class="badge">2 colours</span>
+            </div>
+            <p class="title">BL-01 Runner</p>
+            <p class="meta">Unisex Running Shoes</p>
+            <div class="priceRow">
+              <span class="price">฿ 9,900.00</span>
+              <button class="quick" onclick="openCart('BL-01 Runner')">Quickview</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" role="listitem">
+          <div class="img"></div>
+          <div class="body">
+            <div class="badgeRow">
+              <span class="badge">Bestseller</span>
+              <span class="badge">2 colours</span>
+            </div>
+            <p class="title">BL-02 Cushion</p>
+            <p class="meta">Unisex Running Shoes</p>
+            <div class="priceRow">
+              <span class="price">฿ 9,200.00</span>
+              <button class="quick" onclick="openCart('BL-02 Cushion')">Quickview</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" role="listitem">
+          <div class="img"></div>
+          <div class="body">
+            <div class="badgeRow">
+              <span class="badge">Bestseller</span>
+              <span class="badge">3 colours</span>
+            </div>
+            <p class="title">BL-03 Tempo</p>
+            <p class="meta">Unisex Running Shoes</p>
+            <div class="priceRow">
+              <span class="price">฿ 6,900.00</span>
+              <button class="quick" onclick="openCart('BL-03 Tempo')">Quickview</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" role="listitem">
+          <div class="img"></div>
+          <div class="body">
+            <div class="badgeRow">
+              <span class="badge">1 colour</span>
+            </div>
+            <p class="title">BL-04 Lifestyle</p>
+            <p class="meta">Unisex Sportstyle Shoes</p>
+            <div class="priceRow">
+              <span class="price">฿ 8,200.00</span>
+              <button class="quick" onclick="openCart('BL-04 Lifestyle')">Quickview</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap">
+      <div class="footGrid">
+        <div>
+          <h4>Customer service</h4>
+          <a href="#">Help</a>
+          <a href="#">Shipping & Returns</a>
+          <a href="#">Size guide</a>
+        </div>
+        <div>
+          <h4>About</h4>
+          <a href="#">Our story</a>
+          <a href="#">Sustainability</a>
+          <a href="#">Careers</a>
+        </div>
+        <div>
+          <h4>Store</h4>
+          <a href="#">Find a store</a>
+          <a href="#">Gift cards</a>
+          <a href="#">Promotions</a>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <a href="#">Terms</a>
+          <a href="#">Privacy</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+
+      <div class="copyright">
+        © <span id="year"></span> BaNgLeaf. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Backdrop -->
+  <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+
+  <!-- Search drawer -->
+  <aside class="drawer" id="searchDrawer" aria-label="Search drawer" aria-hidden="true">
+    <div class="drawerHead">
+      <strong>Search</strong>
+      <button class="close" data-close="searchDrawer" aria-label="Close search">✕</button>
+    </div>
+    <div class="drawerBody">
+      <div class="searchBox">
+        <span class="icon">⌕</span>
+        <input placeholder="Search products, collections, categories..." />
+      </div>
+      <div class="miniLinks" aria-label="Quick links">
+        <a href="#">Shop Mens</a>
+        <a href="#">Shop Womens</a>
+        <a href="#">Shop Kids</a>
+        <a href="#">New Arrivals</a>
+        <a href="#">Sale</a>
+      </div>
+      <p class="muted" style="margin-top:14px;">
+        Tip: Wire this input to your search API / product listing page.
+      </p>
+    </div>
+  </aside>
+
+  <!-- Cart drawer -->
+  <aside class="drawer" id="cartDrawer" aria-label="Cart drawer" aria-hidden="true">
+    <div class="drawerHead">
+      <strong>Cart</strong>
+      <button class="close" data-close="cartDrawer" aria-label="Close cart">✕</button>
+    </div>
+    <div class="drawerBody">
+      <div class="cartEmpty" id="cartBox">
+        <p style="margin:0 0 8px; font-weight:900;">Your cart is empty.</p>
+        <p class="muted" style="margin:0 0 12px;">Add an item to see it here.</p>
+        <button class="btnSolid" onclick="alert('Continue shopping')">Continue shopping</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Mobile menu drawer -->
+  <aside class="drawer" id="menuDrawer" aria-label="Menu drawer" aria-hidden="true">
+    <div class="drawerHead">
+      <strong>Menu</strong>
+      <button class="close" data-close="menuDrawer" aria-label="Close menu">✕</button>
+    </div>
+    <div class="drawerBody">
+      <p class="muted" style="margin-top:0">Primary categories</p>
+      <div class="miniLinks">
+        <a href="#">Men</a>
+        <a href="#">Women</a>
+        <a href="#">Kids</a>
+        <a href="#">Sportstyle</a>
+        <a href="#">Sale</a>
+      </div>
+      <p class="muted" style="margin-top:16px">Utility</p>
+      <div class="miniLinks">
+        <a href="#">Blog</a>
+        <a href="#">Help</a>
+        <a href="#">Find a store</a>
+        <a href="#">Join BaNgLeaf</a>
+        <a href="#">ภาษาไทย</a>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Drawer helpers
+    const backdrop = document.getElementById('backdrop');
+    const drawers = {
+      searchDrawer: document.getElementById('searchDrawer'),
+      cartDrawer: document.getElementById('cartDrawer'),
+      menuDrawer: document.getElementById('menuDrawer'),
+    };
+
+    function openDrawer(id){
+      Object.values(drawers).forEach(d => d.classList.remove('open'));
+      drawers[id].classList.add('open');
+      backdrop.classList.add('show');
+      backdrop.setAttribute('aria-hidden','false');
+      drawers[id].setAttribute('aria-hidden','false');
+    }
+    function closeAll(){
+      Object.values(drawers).forEach(d => {
+        d.classList.remove('open');
+        d.setAttribute('aria-hidden','true');
+      });
+      backdrop.classList.remove('show');
+      backdrop.setAttribute('aria-hidden','true');
+    }
+
+    document.getElementById('btnSearch').addEventListener('click', () => openDrawer('searchDrawer'));
+    document.getElementById('btnCart').addEventListener('click', () => openDrawer('cartDrawer'));
+    document.getElementById('btnMenu').addEventListener('click', () => openDrawer('menuDrawer'));
+
+    backdrop.addEventListener('click', closeAll);
+    document.querySelectorAll('[data-close]').forEach(btn=>{
+      btn.addEventListener('click', closeAll);
+    });
+
+    // Quickview demo -> opens cart and shows item
+    function openCart(name){
+      const box = document.getElementById('cartBox');
+      box.innerHTML = `
+        <p style="margin:0 0 8px; font-weight:900;">Added to cart</p>
+        <p class="muted" style="margin:0 0 12px;">${name}</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btnSolid" onclick="alert('Go to checkout')">Checkout</button>
+          <button class="btnOutline" onclick="alert('View cart')">View cart</button>
+        </div>
+      `;
+      openDrawer('cartDrawer');
+    }
+    window.openCart = openCart;
+  </script>
+</body>
+</html>
